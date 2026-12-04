@@ -50,9 +50,10 @@ if(MAIN_PROJECT)
         add_executable(tests ${TESTS_SRC})
         target_link_libraries(
             tests PRIVATE
-            GTest::gtest
+            GTest::gtest_main
             GTest::gmock
             nlohmann_json::nlohmann_json
+            shiva
         )
 
         include(GoogleTest)
@@ -62,7 +63,7 @@ if(MAIN_PROJECT)
         find_program(GENHTML genhtml REQUIRED)
 
         add_custom_target(coverage
-            COMMAND ${LCOV} -d . -b ${CMAKE_SOURCE_DIR}/src --no-external --exclude ${CMAKE_BINARY_DIR}"/_deps/*" -c -o coverage.info
+            COMMAND ${LCOV} -d . -b ${CMAKE_SOURCE_DIR} --no-external --exclude ${CMAKE_BINARY_DIR}"/_deps/*" -c -o coverage.info
             COMMAND ${GENHTML} --demangle-cpp -o coverage coverage.info
             WORKING_DIRECTORY ${CMAKE_BINARY_DIR}
         )
