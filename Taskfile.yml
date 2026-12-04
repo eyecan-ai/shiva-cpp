@@ -1,0 +1,53 @@
+version: '3'
+
+vars:
+  BUILD_DIR: build
+  TEST_BUILD_DIR: build-test
+
+tasks:
+  default:
+    desc: "Show available tasks"
+    cmds:
+      - task --list
+
+  configure:
+    desc: "Configure the CMake project (fetches nlohmann/json; needs network on first run)"
+    cmds:
+      - cmake -S . -B {{.BUILD_DIR}} -DCMAKE_BUILD_TYPE={{.BUILD_TYPE | default "Release"}}
+
+  build:
+    desc: "Build the simple-client example (Release)"
+    cmds:
+      - task: configure
+      - cmake --build {{.BUILD_DIR}} --parallel
+
+  build:debug:
+    desc: "Build the simple-client example (Debug, with coverage flags)"
+    cmds:
+      - task: configure
+        vars: {BUILD_TYPE: Debug}
+      - cmake --build {{.BUILD_DIR}} --parallel
+
+  run:
+    desc: "Run the example client: task run -- <server_ip> <server_port>"
+    deps: [build]
+    cmds:
+      - ./{{.BUILD_DIR}}/simple-client {{.CLI_ARGS}}
+
+  test:
+    desc: "Build and run the GoogleTest suite (fetches GoogleTest on first run)"
+    cmds:
+      - cmake -S . -B {{.TEST_BUILD_DIR}} -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=Debug
+      - cmake --build {{.TEST_BUILD_DIR}} --parallel
+      - ctest --test-dir {{.TEST_BUILD_DIR}} --output-on-failure
+
+  coverage:
+    desc: "Run the tests and generate an HTML coverage report (needs lcov); opens at build-test/coverage/index.html"
+    cmds:
+      - task: test
+      - cmake --build {{.TEST_BUILD_DIR}} --target coverage
+
+  clean:
+    desc: "Remove the build directories"
+    cmds:
+      - rm -rf {{.BUILD_DIR}} {{.TEST_BUILD_DIR}}
