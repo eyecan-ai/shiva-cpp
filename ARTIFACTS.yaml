@@ -1,0 +1,18 @@
+schema_version: 1
+complete: true
+artifacts:
+  - id: shiva-cpp
+    name: Shiva C++ library
+    type: cpp-library
+    formats: [headers]
+    description: >-
+      Header-only C++20 client library, exposed as the shiva CMake INTERFACE
+      target, used by C++ applications to exchange metadata, namespace and tensor
+      messages with a Shiva server over TCP. Consumed from source at a release
+      tag; no binary package is published.
+    interface:
+      description: >-
+        Fetch the repository with CMake FetchContent, link the shiva target and
+        nlohmann_json, and include shiva/shiva_client.hpp. The README documents
+        installation, the API surface and a usage example.
+      reference: README.md
