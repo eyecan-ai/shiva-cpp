@@ -52,7 +52,7 @@ wraps the CMake commands.
 ## Versioning
 
 The version lives in `project(shiva VERSION ...)` in `CMakeLists.txt` and is
-mirrored by Git tags such as `v0.3.0`, which consumers pin through `GIT_TAG`.
+mirrored by Git tags such as `v0.3.1`, which consumers pin through `GIT_TAG`.
 Bump the version in a dedicated commit before tagging a release.
 
 ## Maintain the documentation

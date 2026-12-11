@@ -83,7 +83,7 @@ FetchContent_MakeAvailable(json)
 FetchContent_Declare(
     shiva
     GIT_REPOSITORY https://github.com/eyecan-ai/shiva-cpp.git
-    GIT_TAG v0.3.0
+    GIT_TAG v0.3.1
 )
 FetchContent_MakeAvailable(shiva)
 
